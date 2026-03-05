@@ -1,0 +1,151 @@
+
+> start:android
+> npm run tx mobile:run-android
+
+
+> tx
+> node scripts/execute.mjs mobile:run-android
+
+(node:21671) ExperimentalWarning: glob is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+@notesnook/logger:build took 981ms
+@notesnook/sodium:build took 1212ms
+@notesnook/theme:build took 1588ms
+@notesnook/intl:build took 7385ms
+@notesnook/themes-server:build took 328ms
+@notesnook/crypto:build took 887ms
+@notesnook/ui:build took 914ms
+@notesnook/core:build took 1392ms
+@notesnook/common:build took 975ms
+@notesnook/editor:build took 4231ms
+@notesnook/editor-mobile:build took 23406ms
+Ready in: 38.397s
+
+> @notesnook/mobile@3.3.14 run-android
+> react-native run-android --active-arch-only
+
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+info Launching emulator...
+info Successfully launched emulator.
+info Detected architectures arm64-v8a
+info Installing the app...
+Downloading https://services.gradle.org/distributions/gradle-9.0.0-bin.zip
+............10%.............20%.............30%.............40%.............50%............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 9.0.0!
+
+Here are the highlights of this release:
+ - Configuration Cache is the recommended execution mode
+ - Gradle requires JVM 17 or higher to run
+ - Build scripts use Kotlin 2.2 and Groovy 4.0
+ - Improved Kotlin DSL script compilation avoidance
+
+For more details see https://docs.gradle.org/9.0.0/release-notes.html
+
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :gradle-plugin:settings-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :gradle-plugin:shared:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :gradle-plugin:shared:processResources NO-SOURCE
+> Task :gradle-plugin:settings-plugin:pluginDescriptors
+> Task :gradle-plugin:settings-plugin:processResources
+> Task :gradle-plugin:shared:compileKotlin
+> Task :gradle-plugin:shared:compileJava NO-SOURCE
+> Task :gradle-plugin:shared:classes UP-TO-DATE
+> Task :gradle-plugin:shared:jar
+> Task :gradle-plugin:settings-plugin:compileKotlin
+> Task :gradle-plugin:settings-plugin:compileJava NO-SOURCE
+> Task :gradle-plugin:settings-plugin:classes
+> Task :gradle-plugin:settings-plugin:jar
+> Task :gradle-plugin:react-native-gradle-plugin:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :gradle-plugin:react-native-gradle-plugin:pluginDescriptors
+> Task :gradle-plugin:react-native-gradle-plugin:processResources
+> Task :gradle-plugin:react-native-gradle-plugin:compileKotlin
+> Task :gradle-plugin:react-native-gradle-plugin:compileJava NO-SOURCE
+> Task :gradle-plugin:react-native-gradle-plugin:classes
+> Task :gradle-plugin:react-native-gradle-plugin:jar
+
+> Configure project :app
+Reading env from: .env
+3.3.14WARNING: API 'ApkVariantOutput.getVersionCodeOverride()' is obsolete and has been replaced with 'VariantOutput.versionCode()'.
+It will be removed in version 8.0 of the Android Gradle plugin.
+Gradle Properties must be used to change Variant information.
+For more information, see https://d.android.com/r/tools/use-properties.
+To determine what is calling ApkVariantOutput.getVersionCodeOverride(), use -Pandroid.debug.obsoleteApi=true on the command line to display more information.
+Version code: 3148820 for abi 3
+Version code: 3148820 for abi 3
+Version code: 3148820 for abi 3
+
+> Configure project :ammarahmed_notifee-react-native
+:ammarahmed_notifee-react-native @notifee/react-native found at /Users/muhammadhuzaifajunaid/ReactNative/Flex/notesnook/apps/mobile/android/../node_modules/@ammarahm-ed/notifee-react-native
+:ammarahmed_notifee-react-native package.json found at /Users/muhammadhuzaifajunaid/ReactNative/Flex/notesnook/apps/mobile/node_modules/@ammarahmed/notifee-react-native/package.json
+:ammarahmed_notifee-react-native:version set from package.json: 7.4.11 (7,4,11 - 7004011)
+:ammarahmed_notifee-react-native:android.compileSdk using custom value: 36
+:ammarahmed_notifee-react-native:android.targetSdk using custom value: 36
+:ammarahmed_notifee-react-native:android.minSdk using custom value: 24
+:ammarahmed_notifee-react-native:reactNativeAndroidDir /Users/muhammadhuzaifajunaid/ReactNative/Flex/notesnook/apps/mobile/node_modules/react-native
+
+> Configure project :lazysodium-android
+
+> Configure project :react-native-nitro-cloud-uploader
+[NitroModules] 🔥 nitroclouduploader is boosted by nitro!
+
+> Configure project :react-native-nitro-modules
+[NitroModules] 🔥 Your app is boosted by nitro modules!
+WARNING: The specified Android SDK Build Tools version (33.0.0) is ignored, as it is below the minimum supported version (35.0.0) for Android Gradle Plugin 8.12.0.
+Android SDK Build Tools 35.0.0 will be used.
+To suppress this warning, remove "buildToolsVersion '33.0.0'" from your build.gradle file, as each version of the Android Gradle Plugin now has a default version of the build tools.
+
+> Task :ammarahmed_notifee-react-native:preBuild UP-TO-DATE
+> Task :ammarahmed_notifee-react-native:preDebugBuild UP-TO-DATE
+> Task :ammarahmed_notifee-react-native:generateDebugBuildConfig
+> Task :ammarahmed_notifee-react-native:generateDebugResValues
+> Task :ammarahmed_notifee-react-native:generateDebugResources
+> Task :ammarahmed_notifee-react-native:packageDebugResources
+> Task :ammarahmed_notifee-react-native:parseDebugLocalResources
+> Task :ammarahmed_notifee-react-native:javaPreCompileDebug
+> Task :ammarahmed_react-native-background-fetch:preBuild UP-TO-DATE
+> Task :ammarahmed_react-native-background-fetch:preDebugBuild UP-TO-DATE
+> Task :ammarahmed_react-native-background-fetch:generateDebugBuildConfig
+> Task :ammarahmed_react-native-background-fetch:generateDebugResValues
+> Task :ammarahmed_react-native-background-fetch:generateDebugResources
+> Task :ammarahmed_react-native-background-fetch:packageDebugResources
+> Task :ammarahmed_react-native-eventsource:preBuild UP-TO-DATE
+> Task :ammarahmed_react-native-background-fetch:javaPreCompileDebug
+> Task :ammarahmed_react-native-eventsource:preDebugBuild UP-TO-DATE
+> Task :ammarahmed_react-native-background-fetch:parseDebugLocalResources
+> Task :ammarahmed_react-native-eventsource:generateDebugBuildConfig
+> Task :ammarahmed_react-native-eventsource:generateDebugResValues
+> Task :ammarahmed_react-native-eventsource:generateDebugResources
+> Task :ammarahmed_react-native-background-fetch:generateDebugRFile
+> Task :ammarahmed_notifee-react-native:generateDebugRFile
+> Task :ammarahmed_react-native-eventsource:packageDebugResources
+> Task :ammarahmed_notifee-react-native:compileDebugJavaWithJavac
+
+> Task :ammarahmed_notifee-react-native:bundleLibCompileToJarDebug
+
+> Task :ammarahmed_react-native-background-fetch:compileDebugJavaWithJavac
+
+> Task :ammarahmed_react-native-background-fetch:bundleLibCompileToJarDebug
+> Task :ammarahmed_react-native-eventsource:javaPreCompileDebug
+> Task :ammarahmed_react-native-fingerprint-scanner:preBuild UP-TO-DATE
+> Task :ammarahmed_react-native-fingerprint-scanner:preDebugBuild UP-TO-DATE
+> Task :ammarahmed_react-native-eventsource:parseDebugLocalResources
+> Task :ammarahmed_react-native-fingerprint-scanner:generateDebugBuildConfig
+> Task :ammarahmed_react-native-fingerprint-scanner:generateDebugResValues
+> Task :ammarahmed_react-native-fingerprint-scanner:generateDebugResources
+> Task :ammarahmed_react-native-eventsource:generateDebugRFile
+> Task :ammarahmed_react-native-fingerprint-scanner:packageDebugResources
+
+> Task :ammarahmed_react-native-eventsource:compileDebugJavaWithJavac
+
+> Task :ammarahmed_react-native-share-extension:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :ammarahmed_react-native-share-extension:preBuild UP-TO-DATE
+> Task :ammarahmed_react-native-share-extension:preDebugBuild UP-TO-DATE
+> Task :ammarahmed_react-native-fingerprint-scanner:javaPreCompileDebug
+> Task :ammarahmed_react-native-fingerprint-scanner:parseDebugLocalResources
+> Task :ammarahmed_react-native-share-extension:generateDebugBuildConfig
+> Task :ammarahmed_react-native-share-extension:generateDebugResValues
+> Task :ammarahmed_react-native-fingerprint-scanner:generateDebugRFile
+> Task :ammarahmed_react-native-share-extension:generateDebugResources
+> Task :ammarahmed_react-native-eventsource:bundleLibCompileToJarDebug

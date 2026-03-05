@@ -1507,6 +1507,8 @@ For example:
   addShortNote: () => t`Add a short note`,
   searchingFor: (query: string) => t`Searching for ${query}...`,
   typeAKeyword: () => t`Type a keyword`,
+  recentSearches: () => t`RECENT SEARCHES`,
+  clearAllSearches: () => t`Clear all searches`,
   search: () => t`Search`,
   enterEmailAddress: () => t`Enter email address`,
   enterValidEmail: () => t`Please enter a valid email address`,
@@ -2634,3 +2636,5 @@ Use this if changes from other devices are not appearing on this device. This wi
   importCsv: () => t`Import CSV`,
   noContent: () => t`This note is empty`
 };
+
+export type Strings = typeof strings;

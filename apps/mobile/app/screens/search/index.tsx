@@ -32,14 +32,26 @@ import { useNavigationFocus } from "../../hooks/use-navigation-focus";
 import { ToastManager, eSubscribeEvent } from "../../services/event-manager";
 import { NavigationProps } from "../../services/navigation";
 import useNavigationStore from "../../stores/use-navigation-store";
+import { useRecentSearchesStore } from "../../stores/use-recent-searches-store";
 import { eGroupOptionsUpdated, eOnRefreshSearch } from "../../utils/events";
 import { SearchBar } from "./search-bar";
+import { View, Text, TouchableOpacity } from "react-native";
+import { useThemeColors } from "@notesnook/theme";
+import { IconButton } from "../../components/ui/icon-button";
+import { TextInput } from "react-native-gesture-handler";
+
 export const Search = ({ route, navigation }: NavigationProps<"Search">) => {
   const [results, setResults] = useState<VirtualizedGrouping<Item>>();
   const [loading, setLoading] = useState(false);
   const [searchStatus, setSearchStatus] = useState<string>();
   const currentQuery = useRef<string>(undefined);
   const timer = useRef<NodeJS.Timeout>(undefined);
+  const searchBarRef = useRef<TextInput>(null);
+
+  const { colors } = useThemeColors();
+  const { recentSearches, addSearch, removeSearch, clearSearches } =
+    useRecentSearchesStore();
+
   useNavigationFocus(navigation, {
     onFocus: (prev) => {
       useNavigationStore.getState().setFocusedRouteId(route.name);
@@ -51,8 +63,13 @@ export const Search = ({ route, navigation }: NavigationProps<"Search">) => {
   });
 
   const onSearch = React.useCallback(
-    async (query?: string) => {
+    async (query?: string, saveSearch = false) => {
       currentQuery.current = query;
+
+      if (saveSearch && query && query.trim().length > 0) {
+        addSearch(query);
+      }
+
       if (!query) {
         setResults(undefined);
         setLoading(false);
@@ -104,6 +121,11 @@ export const Search = ({ route, navigation }: NavigationProps<"Search">) => {
         await results.item(0);
         if (currentQuery.current !== query) return;
         setResults(results);
+
+        if (results.placeholders?.length > 0 && query && query.trim().length > 0) {
+          addSearch(query);
+        }
+
         if (results.placeholders?.length === 0) {
           setSearchStatus(strings.noResultsFound(query));
         } else {
@@ -115,7 +137,7 @@ export const Search = ({ route, navigation }: NavigationProps<"Search">) => {
         DatabaseLogger.error(e);
       }
     },
-    [route.params?.items, route.params.type]
+    [route.params?.items, route.params.type, addSearch]
   );
 
   useEffect(() => {
@@ -139,28 +161,71 @@ export const Search = ({ route, navigation }: NavigationProps<"Search">) => {
     };
   }, [onSearch, route.params?.type]);
 
+  const handleRecentSearchTap = (term: string) => {
+    if (searchBarRef.current) {
+      searchBarRef.current.setNativeProps({ text: term });
+      // @ts-ignore
+      searchBarRef.current._lastNativeText = term;
+    }
+    // Update state to trigger search
+    onSearch(term, true);
+  };
+
   return (
     <>
       <SearchBar
+        searchBarRef={searchBarRef}
         onChangeText={(query) => {
           clearTimeout(timer.current);
           timer.current = setTimeout(() => {
             onSearch(query);
           }, 500);
         }}
+        onSubmit={(query) => onSearch(query, true)}
         loading={loading}
       />
-      <List
-        data={results}
-        dataType={route.params?.type}
-        renderedInRoute={route.name}
-        loading={loading}
-        placeholder={{
-          title: route.name,
-          paragraph: searchStatus || strings.searchInRoute(route.params?.title),
-          loading: strings.searchingFor(currentQuery.current as string)
-        }}
-      />
+      {!currentQuery.current && recentSearches.length > 0 ? (
+        <View style={{ flex: 1, padding: 20 }}>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: 15 }}>
+            <Text style={{ color: colors.primary.paragraph, fontFamily: "Inter-Bold", fontSize: 16 }}>
+              {strings.recentSearches()}
+            </Text>
+            <TouchableOpacity onPress={clearSearches}>
+              <Text style={{ color: colors.primary.paragraph, fontFamily: "Inter-SemiBold", fontSize: 14 }}>
+                {strings.clearAllSearches()}
+              </Text>
+            </TouchableOpacity>
+          </View>
+          {recentSearches.map((term) => (
+            <View key={term} style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center", paddingVertical: 10 }}>
+              <TouchableOpacity style={{ flex: 1 }} onPress={() => handleRecentSearchTap(term)}>
+                <Text style={{ color: colors.primary.paragraph, fontFamily: "Inter-SemiBold", fontSize: 18 }}>
+                  {term}
+                </Text>
+              </TouchableOpacity>
+              <IconButton
+                name="close"
+                size={22}
+                onPress={() => removeSearch(term)}
+                color={colors.primary.paragraph}
+                type="plain"
+              />
+            </View>
+          ))}
+        </View>
+      ) : (
+        <List
+          data={results}
+          dataType={route.params?.type}
+          renderedInRoute={route.name}
+          loading={loading}
+          placeholder={{
+            title: route.name,
+            paragraph: searchStatus || strings.searchInRoute(route.params?.title),
+            loading: strings.searchingFor(currentQuery.current as string)
+          }}
+        />
+      )}
       <SelectionHeader
         id={route.name}
         items={results}

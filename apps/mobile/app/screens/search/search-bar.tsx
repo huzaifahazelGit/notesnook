@@ -30,10 +30,14 @@ import { AppFontSize } from "../../utils/size";
 import { DefaultAppStyles } from "../../utils/styles";
 export const SearchBar = ({
   onChangeText,
-  loading
+  onSubmit,
+  loading,
+  searchBarRef
 }: {
   onChangeText: (value: string) => void;
+  onSubmit?: (value: string) => void;
   loading?: boolean;
+  searchBarRef?: React.RefObject<TextInput | null>;
 }) => {
   const [clearButton, setClearButton] = useState(false);
   const selectionMode = useSelectionStore((state) => state.selectionMode);
@@ -41,10 +45,16 @@ export const SearchBar = ({
     (state) => state.focusedRouteId === "Search"
   );
   const { colors } = useThemeColors();
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = searchBarRef || useRef<TextInput>(null);
   const _onChangeText = (value: string) => {
     onChangeText(value);
     setClearButton(!!value);
+  };
+  const _onSubmit = () => {
+    if (onSubmit && inputRef.current) {
+      // @ts-ignore
+      onSubmit(inputRef.current._lastNativeText || "");
+    }
   };
 
   return selectionMode && isFocused ? null : (
@@ -91,6 +101,7 @@ export const SearchBar = ({
           }}
           autoFocus
           onChangeText={_onChangeText}
+          onSubmitEditing={_onSubmit}
           placeholder={strings.typeAKeyword()}
           textContentType="none"
           returnKeyLabel={strings.search()}
